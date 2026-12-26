@@ -1,5 +1,5 @@
 (() => {
-  const P = window.PRODUCTS, KEY = 'casahayaa-v2-cart', $ = (s, r = document) => r.querySelector(s);
+  const P = window.PRODUCTS, KEY = 'casahayaa-v3-cart', $ = (s, r = document) => r.querySelector(s);
   let mem = [];
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return mem; } };
   const save = c => { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} draw(); };

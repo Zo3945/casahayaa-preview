@@ -6,5 +6,5 @@ azure:{n:'Azure',u:'azure-abaya-set.html',t:'Inspired by blue skies and coastal 
 const q=s=>document.querySelector(s),pic=(f,w,a,pos)=>`<img src="${B+f}?width=${w}" alt="${a}" style="object-position:50% ${pos}">`;
 function show(k){const g=G[k];document.body.dataset.c=k;q('#buy').dataset.id=k;q('#name').textContent=g.n;q('#text').textContent=g.t;q('#more').href=g.u;q('#detail').className='detail z-'+k;q('#main').innerHTML=pic(g.p[0],1400,g.n+' abaya set',k==='azure'?'75%':'30%');q('#detail').innerHTML=pic(g.p[1],1200,'Another view of '+g.n,'40%');q('#lace').innerHTML=pic(g.p[2],1600,'Close view of the '+g.n+' lace',g.y);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k))}
 q('.tabs').onclick=e=>{const k=e.target.dataset.c;if(k){show(k);history.replaceState(null,'','#'+k)}};
-const fromHash=()=>show(G[location.hash.slice(1)]?location.hash.slice(1):'sakura');addEventListener('hashchange',fromHash);fromHash();
+const key=()=>G[location.hash.slice(1)]?location.hash.slice(1):'';addEventListener('hashchange',()=>{if(key())show(key())});show(key()||'azure');
 })();
