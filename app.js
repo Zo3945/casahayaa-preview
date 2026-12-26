@@ -1,5 +1,5 @@
 (() => {
-  const P = window.PRODUCTS, KEY = 'casahayaa-v4-cart', $ = (s, r = document) => r.querySelector(s);
+  const P = window.PRODUCTS, KEY = 'casahayaa-v5-cart', $ = (s, r = document) => r.querySelector(s);
   let mem = [];
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return mem; } };
   const save = c => { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} draw(); };
@@ -51,4 +51,10 @@
     const f = () => h.classList.toggle('solid', scrollY > innerHeight * .7);
     addEventListener('scroll', f, { passive: true }); f();
   }
+})();
+(() => {
+  const f = document.querySelector('#buy'), o = document.querySelector('#fitline');
+  if (!f || !o) return;
+  const t = { 52: `5'0" to 5'2"`, 54: `5'2" to 5'4"`, 56: `5'4" to 5'6"` };
+  f.addEventListener('change', e => { if (e.target.name === 'size') o.textContent = `${e.target.value} inches long, for heights ${t[e.target.value]}`; });
 })();
