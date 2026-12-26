@@ -1,5 +1,5 @@
 (() => {
-  const P = window.PRODUCTS, KEY = 'casahayaa-v3-cart', $ = (s, r = document) => r.querySelector(s);
+  const P = window.PRODUCTS, KEY = 'casahayaa-v4-cart', $ = (s, r = document) => r.querySelector(s);
   let mem = [];
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return mem; } };
   const save = c => { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} draw(); };
@@ -7,7 +7,7 @@
   function draw() {
     const c = load().filter(l => P[l.id]), n = c.reduce((a, l) => a + l.q, 0), total = c.reduce((a, l) => a + l.q * P[l.id].price, 0);
     $('#count').textContent = n;
-    $('#lines').innerHTML = c.length ? c.map((l, i) => `<div class="line"><img src="${P[l.id].img}" alt=""><div><h3>${P[l.id].name}</h3><p>Size ${Number(l.s)}</p><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Remove one ${P[l.id].name}">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="Add one ${P[l.id].name}">+</button></div></div><span>$${l.q * P[l.id].price}</span></div>`).join('') : '<p>Your bag is empty.</p><a class="btn" href="index.html">Shop abaya sets</a>';
+    $('#lines').innerHTML = c.length ? c.map((l, i) => `<div class="line"><img src="${P[l.id].img}" alt=""><div><h3>${P[l.id].name}</h3><p>Size ${Number(l.s)}</p><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Remove one ${P[l.id].name}">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="Add one ${P[l.id].name}">+</button></div></div><span>$${l.q * P[l.id].price}</span></div>`).join('') : '<p>Your bag is empty.</p><a class="btn" href="shop.html">Shop the collection</a>';
     $('#sum').hidden = !c.length;
     $('#total').textContent = '$' + total.toFixed(2);
     $('#checkmsg').textContent = '';
@@ -42,4 +42,13 @@
   };
   document.querySelectorAll('form[data-demo]').forEach(f => f.onsubmit = e => { e.preventDefault(); f.parentElement.querySelector('.say').textContent = 'This is a preview, so nothing was sent.'; });
   draw();
+})();
+(() => {
+  const m = document.querySelector('#menu'), h = document.querySelector('.head');
+  document.querySelector('#menuopen').onclick = () => m.showModal();
+  document.querySelector('#menuclose').onclick = () => m.close();
+  if (document.body.classList.contains('home')) {
+    const f = () => h.classList.toggle('solid', scrollY > innerHeight * .7);
+    addEventListener('scroll', f, { passive: true }); f();
+  }
 })();
