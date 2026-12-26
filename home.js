@@ -1,0 +1,10 @@
+(()=>{const B='https://cdn.shopify.com/s/files/1/0730/6887/1773/files/',G={
+sakura:{n:'Sakura Jardin',u:'sakura-jardin-abaya-set.html',t:'Clean white Nida framed by cherry and blush blossoms, from the neckline to the cuffs and hem.',p:['BDB04BFA-4584-4ECF-8296-EC428A35A2C8.jpg','672D80DD-CFE8-414A-873C-97ED24FA8AEB.jpg','92361F55-2353-4A5D-ABB4-6F4125D6E197.jpg'],y:'50%'},
+rosee:{n:'Rosée',u:'rosee-abaya-set.html',t:'Soft dusty rose with scalloped lace in the same shade.',p:['FullSizeRender_d303c1b4-0dfa-4a71-a782-558715c786db.jpg','IMG_4370.jpg','IMG_4370.jpg'],y:'52%'},
+lemon:{n:'Lemon Blossom',u:'lemon-blossom-abaya-set.html',t:'Pale yellow with blue and pink flower lace, for the days that deserve a little sunshine.',p:['BF6CF4D8-FFDD-4961-A02E-5D3A9BDDCFD2.png','CCD8336C-E0A5-4B66-BA08-FFB7FF178F5B.png','CCD8336C-E0A5-4B66-BA08-FFB7FF178F5B.png'],y:'62%'},
+azure:{n:'Azure',u:'azure-abaya-set.html',t:'Inspired by blue skies and coastal waters, with lace in the same calm blue.',p:['IMG_7268.jpg','A514289D-A87F-4B6A-B2A7-C64A70614CB9.png','A514289D-A87F-4B6A-B2A7-C64A70614CB9.png'],y:'100%'}};
+const q=s=>document.querySelector(s),pic=(f,w,a,pos)=>`<img src="${B+f}?width=${w}" alt="${a}" style="object-position:50% ${pos}">`;
+function show(k){const g=G[k];document.body.dataset.c=k;q('#buy').dataset.id=k;q('#name').textContent=g.n;q('#text').textContent=g.t;q('#more').href=g.u;q('#detail').className='detail z-'+k;q('#main').innerHTML=pic(g.p[0],1400,g.n+' abaya set',k==='azure'?'75%':'30%');q('#detail').innerHTML=pic(g.p[1],1200,'Another view of '+g.n,'40%');q('#lace').innerHTML=pic(g.p[2],1600,'Close view of the '+g.n+' lace',g.y);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k))}
+q('.tabs').onclick=e=>{const k=e.target.dataset.c;if(k){show(k);history.replaceState(null,'','#'+k)}};
+const fromHash=()=>show(G[location.hash.slice(1)]?location.hash.slice(1):'sakura');addEventListener('hashchange',fromHash);fromHash();
+})();
